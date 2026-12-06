@@ -62,7 +62,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
+        /* flex-wrap: wrap; */
         gap: 1rem;
       }
       header .menu {
@@ -114,7 +114,7 @@
       nav {
         display: flex;
         gap: 0.25rem;
-        flex-wrap: wrap;
+        /* flex-wrap: wrap; */
       }
 
       nav a {
@@ -631,12 +631,13 @@
       }
 
       /* ===== RESPONSIVE ===== */
-      @media (max-width: 768px) {
-        header .container {
-          flex-direction: row;
-          display: flex;
+      @media (max-width: 850px) {
+        nav a {
+          padding: 0.75rem;
+          transition: 0.5s;
         }
-
+      }
+      @media (max-width: 768px) {
         header .menu {
           display: block;
         }
