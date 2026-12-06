@@ -276,13 +276,15 @@
 
       /* ===== SERVICES CARDS ===== */
       .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        display: flex;
+
         gap: 1.5rem;
         margin-top: 1rem;
       }
 
       .card {
+        flex-basis: 250px;
+        flex-grow: 1;
         background: #ffffff;
         padding: 2rem 1.5rem;
         border-radius: 16px;
@@ -398,15 +400,17 @@
 
       /* ===== TEAM ===== */
       .team-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        /* display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); */
+        display: flex;
         gap: 1.5rem;
         margin-top: 1rem;
       }
 
       .team-card {
         background: #ffffff;
-
+        flex: 1;
+        flex-basis: 180px;
         padding: 1.5rem;
         border-radius: 16px;
         border: 1px solid #eef2f6;
@@ -438,13 +442,16 @@
 
       /* ===== TESTIMONIALS ===== */
       .testimonial-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        display: flex;
+        /* display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
         gap: 1.5rem;
         margin-top: 1rem;
       }
 
       .testimonial {
+        flex: 1;
+        flex-basis: 250px;
         background: #ffffff;
         padding: 1.5rem;
         border-radius: 16px;
@@ -631,11 +638,37 @@
       }
 
       /* ===== RESPONSIVE ===== */
+      @media (max-width: 900px) {
+        .cards {
+          flex-wrap: wrap;
+        }
+        .cards .card:last-child {
+          flex-grow: 0;
+        }
+        .team-grid {
+          flex-wrap: wrap;
+        }
+        .team-grid .team-card:last-child {
+          flex-grow: 0;
+        }
+      }
+      @media (max-width: 637px) {
+        .team-grid .team-card:last-child {
+          flex-grow: 1;
+        }
+      }
       @media (max-width: 850px) {
         nav a {
           padding: 0.75rem;
           transition: 0.5s;
         }
+        .testimonial-grid {
+          flex-wrap: wrap;
+        }
+        /* .testimonial-grid .testimonial:last-child {
+          flex-grow: 0;
+          flex-basis: 300px;
+        } */
       }
       @media (max-width: 768px) {
         header .menu {
@@ -709,6 +742,15 @@
         .stats-grid {
           grid-template-columns: 1fr;
         }
+      }
+      @media (max-width: 567px) {
+        .cards .card:last-child {
+          flex-grow: 1;
+        }
+        /* .testimonial-grid .testimonial:last-child {
+          flex-grow: 1;
+          flex-basis: 250px;
+        } */
       }
 
       @media (min-width: 769px) {
